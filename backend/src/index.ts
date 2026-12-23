@@ -47,20 +47,16 @@ app.put('/habits/:id', (req, res) => {
     return;
   }
 
-  const isValidId = db
-    .prepare("SELECT * FROM habits WHERE id = ?")
-    .get(id)
-
-  if (!isValidId) {
-    res.status(400).json({error: 'habit not found'});
-    return;
-  }
-
-  const habitUpdated = db
+  const updatedHabit = db
     .prepare('UPDATE habits SET name = ? WHERE id = ? RETURNING *')
     .get(validName, id)
   
-  res.json(habitUpdated)
+  if (!updatedHabit) {
+    res.status(404).json({error: 'habit not found'})
+    return;
+  }
+
+  res.json(updatedHabit)
 })
 
 app.delete('/habits/:id', (req, res) => {
@@ -71,6 +67,7 @@ app.delete('/habits/:id', (req, res) => {
 
   if(!deleteHabit.changes){
     res.status(404).json({error: 'habit not found'})
+    return;
   }
   
   res.status(204).send()
@@ -80,6 +77,7 @@ app.delete('/habits', (req, res) => {
   const deleteHabits = db.prepare("DELETE FROM habits").run()
   if (!deleteHabits.changes){
     res.status(404).json({error: 'no habits found'})
+    return;
   }
   res.status(204).send()
 })
