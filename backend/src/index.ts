@@ -46,7 +46,7 @@ app.put('/habits/:id', (req, res) => {
     return;
   }
 
-  const { name } = req.body
+  const { name } = req.body ?? {}
   if (typeof name !== 'string' || name.trim() === ''){
     res.status(400).json({ error: 'name is required'})
     return;
