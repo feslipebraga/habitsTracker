@@ -3,11 +3,14 @@ import request from 'supertest'
 import { app } from './app.js'
 import { db } from './db.js'
 
+if (process.env.DB_PATH !== ':memory:') {
+  throw new Error('Tests must use the in-memory database');
+}
+
 beforeEach(() => {
     db.exec('DELETE FROM habits')
 })
  
-// 21 minutes
 describe('POST /habits', () => {
     it('creates a habit', async () => {
         const res = await request(app)
@@ -27,7 +30,6 @@ describe('POST /habits', () => {
     })
 })
 
-// 48 minutes
 describe('GET /habits/:id', () => {
         it('returns a habit by id', async () => {
         const habit = await request(app)
