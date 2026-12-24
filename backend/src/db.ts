@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
 
-export const db = new Database('habits.db');
+export const db = new Database(process.env.DB_PATH ?? 'habits.db');
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS habits (
