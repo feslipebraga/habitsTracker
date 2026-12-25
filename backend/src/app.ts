@@ -1,4 +1,4 @@
-import express from "express";
+import express, { ErrorRequestHandler } from "express";
 import { db } from "./db.js";
 import { habitSchema } from "./schemas.js";
 
@@ -71,3 +71,19 @@ app.delete("/habits/:id", (req, res) => {
 app.get("/", (req, res) => {
   res.send("Hello, World!");
 });
+
+app.use((req, res) => {
+  res.status(404).json({ error: "route not found" });
+});
+
+const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    res.status(400).json({ error: "invalid JSON" });
+    return;
+  }
+
+  console.error(err);
+  res.status(500).json({ error: "internal server error" });
+};
+
+app.use(errorHandler);

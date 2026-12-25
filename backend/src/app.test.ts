@@ -27,7 +27,7 @@ describe("POST /habits", () => {
 describe("GET /habits/:id", () => {
   it("returns a habit by id", async () => {
     const habit = await request(app).post("/habits").send({ name: "meditate" });
-    let habitId: number = habit.body.id;
+    const habitId: number = habit.body.id;
 
     const res = await request(app).get(`/habits/${habitId}`);
     expect(res.status).toBe(200);
@@ -90,5 +90,24 @@ describe("DELETE /habits/:id", () => {
   it("error 404 for not found habit", async () => {
     const res = await request(app).delete("/habits/999");
     expect(res.status).toBe(404);
+  });
+});
+
+describe("errors", () => {
+  it("404 route not found", async () => {
+    const res = await request(app).get("/404");
+
+    expect(res.status).toBe(404);
+    expect(res.body.error).toBe("route not found");
+  });
+
+  it("400 invalid json", async () => {
+    const res = await request(app)
+      .post("/habits")
+      .set('Content-Type', 'application/json')
+      .send('{name: "Read"');
+    
+    expect(res.status).toBe(400)
+    expect(res.body.error).toBe("invalid JSON")
   });
 });
