@@ -1,112 +1,94 @@
-import { beforeEach, describe, it, expect } from 'vitest'
-import request from 'supertest'
-import { app } from './app.js'
-import { db } from './db.js'
+import { beforeEach, describe, it, expect } from "vitest";
+import request from "supertest";
+import { app } from "./app.js";
+import { db } from "./db.js";
 
-if (process.env.DB_PATH !== ':memory:') {
-  throw new Error('Tests must use the in-memory database');
+if (process.env.DB_PATH !== ":memory:") {
+  throw new Error("Tests must use the in-memory database");
 }
 
 beforeEach(() => {
-    db.exec('DELETE FROM habits')
-})
- 
-describe('POST /habits', () => {
-    it('creates a habit', async () => {
-        const res = await request(app)
-            .post('/habits')
-            .send({ name: ' read  '})
-        expect(res.status).toBe(201);
-        expect(res.body.name).toBe('read')
-    })
+  db.exec("DELETE FROM habits");
+});
 
-    it('returns 400 for invalid name', async () => {
-        const res = await request(app)
-            .post('/habits')
-            .send({ name: "   "})
-        expect(res.status).toBe(400);
-    })
-})
+describe("POST /habits", () => {
+  it("creates a habit", async () => {
+    const res = await request(app).post("/habits").send({ name: " read  " });
+    expect(res.status).toBe(201);
+    expect(res.body.name).toBe("read");
+  });
 
-describe('GET /habits/:id', () => {
-        it('returns a habit by id', async () => {
-        const habit = await request(app)
-            .post('/habits')
-            .send({ name: 'meditate'})
-        let habitId: number = habit.body.id
+  it("returns 400 for invalid name", async () => {
+    const res = await request(app).post("/habits").send({ name: " " });
+    expect(res.status).toBe(400);
+  });
+});
 
-        const res = await request(app)
-            .get(`/habits/${habitId}`)
-        expect(res.status).toBe(200)
-        expect(res.body.name).toBe("meditate")
-    })
+describe("GET /habits/:id", () => {
+  it("returns a habit by id", async () => {
+    const habit = await request(app).post("/habits").send({ name: "meditate" });
+    let habitId: number = habit.body.id;
 
-    it('returns 404 for habit not found', async () => {
-        const res = await request(app)
-            .get('/habits/999')
-        expect(res.status).toBe(404)
-    })
-})
+    const res = await request(app).get(`/habits/${habitId}`);
+    expect(res.status).toBe(200);
+    expect(res.body.name).toBe("meditate");
+  });
 
-describe('PUT /habits/:id', () => {
-    // antes de rodar os teste cria um hábito para usá-lo em cada um.
-    let habitId: number;
+  it("returns 404 for habit not found", async () => {
+    const res = await request(app).get("/habits/999");
+    expect(res.status).toBe(404);
+  });
+});
 
-    beforeEach(async () => {
-        const res = await request(app)
-            .post('/habits')
-            .send({ name: 'test' })
-        habitId = res.body.id
-    })
+describe("PUT /habits/:id", () => {
+  // antes de rodar os teste cria um hábito para usá-lo em cada um.
+  let habitId: number;
 
-    it('updates the habit name', async () => {
-        const res = await request(app)
-            .put('/habits/' + habitId)
-            .send({ name: "updated"})
-        expect(res.status).toBe(200)
+  beforeEach(async () => {
+    const res = await request(app).post("/habits").send({ name: "test" });
+    habitId = res.body.id;
+  });
 
-        const found = await request(app)
-            .get('/habits/' + habitId)
-        expect(found.body.name).toBe('updated')
-    })
+  it("updates the habit name", async () => {
+    const res = await request(app)
+      .put("/habits/" + habitId)
+      .send({ name: "updated" });
+    expect(res.status).toBe(200);
 
-    it('error 400 for invalid name', async () => {
-        const res = await request(app)
-            .put('/habits/' + habitId)
-            .send({ name: 123})
-        expect(res.status).toBe(400)
-    })
+    const found = await request(app).get("/habits/" + habitId);
+    expect(found.body.name).toBe("updated");
+  });
 
-    it('error 404 for habit not found', async () => {
-        const res = await request(app)
-            .put('/habits/999')
-            .send({ name: 'updated' })
-        expect(res.status).toBe(404)
-    })
-})
+  it("error 400 for invalid name", async () => {
+    const res = await request(app)
+      .put("/habits/" + habitId)
+      .send({ name: 123 });
+    expect(res.status).toBe(400);
+  });
 
-describe('DELETE /habits/:id', () => {
-    let habitId: number;
-    beforeEach( async () => {
-        const habit = await request(app)
-            .post('/habits')
-            .send({ name: 'test'})
-        habitId = habit.body.id
-    })
+  it("error 404 for habit not found", async () => {
+    const res = await request(app).put("/habits/999").send({ name: "updated" });
+    expect(res.status).toBe(404);
+  });
+});
 
-    it('deletes a habit', async () => {
-        const res = await request(app)
-            .delete('/habits/' + habitId)
-        expect(res.status).toBe(204)
+describe("DELETE /habits/:id", () => {
+  let habitId: number;
+  beforeEach(async () => {
+    const habit = await request(app).post("/habits").send({ name: "test" });
+    habitId = habit.body.id;
+  });
 
-        const found = await request(app)
-            .get('/habits/' + habitId)
-        expect(found.status).toBe(404)
-    })
+  it("deletes a habit", async () => {
+    const res = await request(app).delete("/habits/" + habitId);
+    expect(res.status).toBe(204);
 
-    it('error 404 for not found habit', async () => {
-        const res = await request(app)
-            .delete('/habits/999')
-        expect(res.status).toBe(404)
-    })
-})
+    const found = await request(app).get("/habits/" + habitId);
+    expect(found.status).toBe(404);
+  });
+
+  it("error 404 for not found habit", async () => {
+    const res = await request(app).delete("/habits/999");
+    expect(res.status).toBe(404);
+  });
+});
