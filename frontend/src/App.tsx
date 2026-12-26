@@ -5,7 +5,7 @@ type Habit = {
   name: string;
 };
 
-function App() {
+export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
 
   useEffect(() => {
@@ -21,13 +21,16 @@ function App() {
   return (
     <main>
       <h1>Habits Tracker</h1>
-      <ul>
-        {habits.map((habit) => (
-          <li key={habit.id}>{habit.name}</li>
-        ))}
-      </ul>
+
+      {habits.length === 0 ? (
+        <p>No habits yet :(</p>
+      ) : (
+        <ul>
+          {habits.map((habit) => (
+            <li key={habit.id}>{habit.name}</li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
-
-export default App;
