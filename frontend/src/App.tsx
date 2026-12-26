@@ -1,9 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-
-type Habit = {
-  id: number;
-  name: string;
-};
+import type { Habit } from "./types";
+import HabitList from "./components/HabitList";
 
 export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -19,7 +16,7 @@ export default function App() {
     loadHabits();
   }, []);
 
-  async function handleSubmit(event: SubmitEvent) {
+  const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
 
     const res = await fetch("/habits", {
@@ -29,15 +26,25 @@ export default function App() {
     });
 
     if (!res.ok) {
-      return;
+      throw new Error(`Response status: ${res.status}`)
     }
 
     const habit = await res.json();
-
     setHabits([...habits, habit]);
-
     setName("");
-  }
+  };
+
+  const handleDelete = async (id: number) => {
+    const res = await fetch(`/habits/${id}`, {
+      method: "DELETE"
+    })
+
+    if (!res.ok) {
+      throw new Error(`Response status: ${res.status}`)
+    }
+
+    setHabits(habits.filter(habit => habit.id !== id))
+  };
 
   return (
     <main>
@@ -52,15 +59,7 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
 
-      {habits.length === 0 ? (
-        <p>No habits yet :(</p>
-      ) : (
-        <ul>
-          {habits.map((habit) => (
-            <li key={habit.id}>{habit.name}</li>
-          ))}
-        </ul>
-      )}
+      <HabitList habits={habits} onDelete={handleDelete} />
     </main>
   );
 }
