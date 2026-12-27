@@ -5,6 +5,7 @@ import HabitList from "./components/HabitList";
 export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [name, setName] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function loadHabits() {
@@ -25,25 +26,29 @@ export default function App() {
       body: JSON.stringify({ name }),
     });
 
-    if (!res.ok) {
-      throw new Error(`Response status: ${res.status}`)
-    }
+    const data = await res.json();
 
-    const habit = await res.json();
-    setHabits([...habits, habit]);
+    if (!res.ok) {
+      setError(data.error);
+      return;
+    }
+    setError("");
+
+    setHabits([...habits, data]);
     setName("");
   };
 
   const handleDelete = async (id: number) => {
     const res = await fetch(`/habits/${id}`, {
-      method: "DELETE"
-    })
+      method: "DELETE",
+    });
 
     if (!res.ok) {
-      throw new Error(`Response status: ${res.status}`)
+      setError("Could not delete the habit");
+      return;
     }
 
-    setHabits(habits.filter(habit => habit.id !== id))
+    setHabits(habits.filter((habit) => habit.id !== id));
   };
 
   return (
@@ -59,6 +64,7 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
 
+      {error && <p>{error}</p>}
       <HabitList habits={habits} onDelete={handleDelete} />
     </main>
   );
