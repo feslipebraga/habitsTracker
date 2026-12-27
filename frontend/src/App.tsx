@@ -2,16 +2,24 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { Habit } from "./types";
 import HabitList from "./components/HabitList";
 
+const CONNECTION_ERROR = "Could not connect to the server"
+
 export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     async function loadHabits() {
-      const res = await fetch("/habits");
-      const data = await res.json();
-      setHabits(data);
+      try {
+        const res = await fetch("/habits");
+        const data = await res.json();
+        setHabits(data);
+        setLoaded(true)
+      } catch {
+        setError(CONNECTION_ERROR);
+      }
     }
 
     loadHabits();
@@ -20,35 +28,44 @@ export default function App() {
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
 
-    const res = await fetch("/habits", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name }),
-    });
+    try {
+      const res = await fetch("/habits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (!res.ok) {
-      setError(data.error);
-      return;
+      if (!res.ok) {
+        setError(data.error);
+        return;
+      }
+
+      setHabits([...habits, data]);
+      setName("");
+      setError("");
+    } catch {
+      setError(CONNECTION_ERROR);
     }
-    setError("");
-
-    setHabits([...habits, data]);
-    setName("");
   };
 
   const handleDelete = async (id: number) => {
-    const res = await fetch(`/habits/${id}`, {
-      method: "DELETE",
-    });
+    try {
+      const res = await fetch(`/habits/${id}`, {
+        method: "DELETE",
+      });
 
-    if (!res.ok) {
-      setError("Could not delete the habit");
-      return;
+      if (!res.ok) {
+        setError("Could not delete the habit");
+        return;
+      }
+
+      setHabits(habits.filter((habit) => habit.id !== id));
+      setError("");
+    } catch {
+      setError(CONNECTION_ERROR);
     }
-
-    setHabits(habits.filter((habit) => habit.id !== id));
   };
 
   return (
@@ -65,7 +82,7 @@ export default function App() {
       </form>
 
       {error && <p>{error}</p>}
-      <HabitList habits={habits} onDelete={handleDelete} />
+      {loaded && <HabitList habits={habits} onDelete={handleDelete} />}
     </main>
   );
 }
