@@ -2,21 +2,27 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { Habit } from "./types";
 import HabitList from "./components/HabitList";
 
-const CONNECTION_ERROR = "Could not connect to the server"
+const CONNECTION_ERROR = "Could not connect to the server";
 
 export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [loaded, setLoaded] = useState(false)
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     async function loadHabits() {
       try {
         const res = await fetch("/habits");
         const data = await res.json();
+        
+        if (!res.ok) {
+          setError("Could not load the habits");
+          return;
+        }
+        
         setHabits(data);
-        setLoaded(true)
+        setLoaded(true);
       } catch {
         setError(CONNECTION_ERROR);
       }
