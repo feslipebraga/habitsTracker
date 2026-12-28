@@ -1,5 +1,11 @@
-import type { HabitListProps } from "../types";
+import type { Habit } from "../types";
 import HabitItem from "./HabitItem";
+
+type HabitListProps = {
+  habits: Habit[];
+  onUpdate: (id: number, name: string) => void;
+  onDelete: (id: number) => void;
+};
 
 const HabitList = ({ habits, onUpdate, onDelete }: HabitListProps) => {
   return habits.length === 0 ? (
@@ -7,7 +13,12 @@ const HabitList = ({ habits, onUpdate, onDelete }: HabitListProps) => {
   ) : (
     <ul>
       {habits.map((habit) => (
-          <HabitItem key={habit.id} habit={habit} onUpdate={onUpdate} onDelete={onDelete}/>
+        <HabitItem
+          key={habit.id}
+          habit={habit}
+          onUpdate={onUpdate}
+          onDelete={onDelete}
+        />
       ))}
     </ul>
   );

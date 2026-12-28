@@ -81,7 +81,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
       });
-      
+
       const data = await res.json();
 
       if (!res.ok) {
@@ -90,7 +90,7 @@ export default function App() {
       }
 
       setHabits(habits.map((habit) => (habit.id === id ? data : habit)));
-      setError("")
+      setError("");
     } catch {
       setError(CONNECTION_ERROR);
     }
