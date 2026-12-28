@@ -15,12 +15,12 @@ export default function App() {
       try {
         const res = await fetch("/habits");
         const data = await res.json();
-        
+
         if (!res.ok) {
           setError("Could not load the habits");
           return;
         }
-        
+
         setHabits(data);
         setLoaded(true);
       } catch {
@@ -74,6 +74,28 @@ export default function App() {
     }
   };
 
+  const handleUpdate = async (id: number, name: string) => {
+    try {
+      const res = await fetch(`/habits/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error);
+        return;
+      }
+
+      setHabits(habits.map((habit) => (habit.id === id ? data : habit)));
+      setError("")
+    } catch {
+      setError(CONNECTION_ERROR);
+    }
+  };
+
   return (
     <main>
       <h1>Habits Tracker</h1>
@@ -88,7 +110,13 @@ export default function App() {
       </form>
 
       {error && <p>{error}</p>}
-      {loaded && <HabitList habits={habits} onDelete={handleDelete} />}
+      {loaded && (
+        <HabitList
+          habits={habits}
+          onUpdate={handleUpdate}
+          onDelete={handleDelete}
+        />
+      )}
     </main>
   );
 }

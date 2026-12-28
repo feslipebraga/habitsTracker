@@ -1,0 +1,43 @@
+import { useState, type SubmitEvent } from "react";
+import type { HabitItemProps } from "../types";
+
+const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [name, setName] = useState(habit.name);
+
+  const handleSubmit = (event: SubmitEvent) => {
+    event.preventDefault();
+    onUpdate(habit.id, name);
+    setIsEditing(false);
+  };
+
+  if (isEditing) {
+    return (
+      <li>
+        <form onSubmit={handleSubmit}>
+          <input value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Edit habit"/>
+          <button type="submit">Save</button>
+          <button type="button" onClick={() => (setIsEditing(false))}>Cancel</button>
+        </form>
+      </li>
+    );
+  }
+
+  const startEditing = () => {
+    setName(habit.name)
+    setIsEditing(true)
+  }
+
+  return (
+    <li>
+        {habit.name}
+        <button onClick={startEditing}>Edit</button>
+        <button onClick={() => onDelete(habit.id)}>Delete</button> 
+    </li>
+  )
+
+};
+
+export default HabitItem;
