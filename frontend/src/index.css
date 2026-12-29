@@ -1,0 +1,33 @@
+:root {
+  --blue: #106ebe;
+  --mint: #0ffcbe;
+  --dark: #0b1f33;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Montserrat", sans-serif;
+  color: var(--dark);
+  background: linear-gradient(160deg, var(--blue), var(--dark));
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+h1 {
+  color: var(--white);
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
