@@ -11,7 +11,7 @@ const HabitList = ({ habits, onUpdate, onDelete }: HabitListProps) => {
   return habits.length === 0 ? (
     <p>No habits yet</p>
   ) : (
-    <ul>
+    <ul className="habit-list">
       {habits.map((habit) => (
         <HabitItem
           key={habit.id}

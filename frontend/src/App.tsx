@@ -101,24 +101,23 @@ export default function App() {
       <h1>Habits Tracker</h1>
 
       <section className="card">
-      <form className="habit-form" onSubmit={handleSubmit}>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="New habit"
-        />
-        <button type="submit">Add</button>
-      </form>        
-      {error && <p>{error}</p>}
-      {loaded && (
-        <HabitList
-          habits={habits}
-          onUpdate={handleUpdate}
-          onDelete={handleDelete}
-        />
-      )}
+        <form className="habit-form" onSubmit={handleSubmit}>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="New habit"
+          />
+          <button type="submit">Add</button>
+        </form>
+        {error && <p>{error}</p>}
+        {loaded && (
+          <HabitList
+            habits={habits}
+            onUpdate={handleUpdate}
+            onDelete={handleDelete}
+          />
+        )}
       </section>
-
     </main>
   );
 }

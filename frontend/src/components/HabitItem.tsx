@@ -19,8 +19,8 @@ const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
 
   if (isEditing) {
     return (
-      <li>
-        <form onSubmit={handleSubmit}>
+      <li className="habit-item">
+        <form className="edit-form" onSubmit={handleSubmit}>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -41,8 +41,8 @@ const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
   };
 
   return (
-    <li>
-      {habit.name}
+    <li className="habit-item">
+      <span>{habit.name}</span>
       <button onClick={startEditing}>Edit</button>
       <button onClick={() => onDelete(habit.id)}>Delete</button>
     </li>
