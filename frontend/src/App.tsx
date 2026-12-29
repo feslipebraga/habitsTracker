@@ -100,15 +100,15 @@ export default function App() {
     <main>
       <h1>Habits Tracker</h1>
 
-      <form onSubmit={handleSubmit}>
+      <section className="card">
+      <form className="habit-form" onSubmit={handleSubmit}>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="New habit"
         />
         <button type="submit">Add</button>
-      </form>
-
+      </form>        
       {error && <p>{error}</p>}
       {loaded && (
         <HabitList
@@ -117,6 +117,8 @@ export default function App() {
           onDelete={handleDelete}
         />
       )}
+      </section>
+
     </main>
   );
 }
