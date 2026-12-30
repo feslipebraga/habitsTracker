@@ -45,9 +45,9 @@ export default function App() {
 
       if (!res.ok) {
         setError(
-          res.status === 400 
+          res.status === 400
             ? "Digite um nome para o hábito"
-            : "Não foi possível salvar o hábito"
+            : "Não foi possível salvar o hábito",
         );
         return;
       }
@@ -89,7 +89,12 @@ export default function App() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error);
+        setError(
+          res.status === 400
+            ? "Digite um nome válido"
+            : "Não foi possível editar",
+        );
+        setName(name)
         return;
       }
 
