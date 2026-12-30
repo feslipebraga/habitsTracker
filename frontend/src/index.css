@@ -125,3 +125,27 @@ button {
   border: 1px solid var(--input-border);
   border-radius: 8px;
 }
+
+.error-message {
+  display: flex;
+  background-color: #fdecea;
+  color: #b42318;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.empty-message {
+  display: flex;
+  justify-content: center;
+  color: #52667a;
+  margin-block: 24px;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

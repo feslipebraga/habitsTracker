@@ -9,7 +9,7 @@ type HabitListProps = {
 
 const HabitList = ({ habits, onUpdate, onDelete }: HabitListProps) => {
   return habits.length === 0 ? (
-    <p>No habits yet</p>
+    <p className="empty-message">No habits yet</p>
   ) : (
     <ul className="habit-list">
       {habits.map((habit) => (

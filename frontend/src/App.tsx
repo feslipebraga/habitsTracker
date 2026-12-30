@@ -109,7 +109,13 @@ export default function App() {
           />
           <button type="submit">Add</button>
         </form>
-        {error && <p>{error}</p>}
+
+        {error && (
+          <p className="error-message" role="alert">
+            {error}
+          </p>
+        )}
+
         {loaded && (
           <HabitList
             habits={habits}
