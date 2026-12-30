@@ -25,6 +25,7 @@ const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Edit habit"
+            autoFocus
           />
           <button type="submit">Save</button>
           <button type="button" onClick={() => setIsEditing(false)}>
