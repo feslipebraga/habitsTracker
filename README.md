@@ -4,6 +4,14 @@ Aplicação full stack para gerenciar hábitos, com interface em React e API RES
 
 > **Em desenvolvimento.** Veja os [próximos passos](#roadmap).
 
+<p align="center">
+  <img src="docs/tela-inicial.png" alt="Tela inicial sem hábitos cadastrados" width="60%">
+</p>
+<p align="center">
+  <img src="docs/lista-de-habitos.png" alt="Lista com três hábitos cadastrados" width="47.5%">
+  <img src="docs/editar-habito.png" alt="Edição do nome de um hábito na lista" width="48.5%">
+</p>
+
 ## Funcionalidades
 
 - Criar, listar, editar e excluir hábitos pela interface
@@ -90,7 +98,7 @@ frontend/
 
 - [x] API REST com validação e testes
 - [x] Criar, listar, editar e excluir hábitos na interface do usuário
-- [ ] Estilizar a interface
+- [x] Estilizar a interface
 - [ ] Marcar um hábito como feito no dia
 - [ ] Mostrar a sequência de dias seguidos
 - [ ] Mostrar o histórico em um calendário 

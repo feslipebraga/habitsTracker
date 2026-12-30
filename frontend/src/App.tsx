@@ -105,9 +105,9 @@ export default function App() {
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="New habit"
+            placeholder="Novo hábito"
           />
-          <button type="submit">Add</button>
+          <button type="submit">Adicionar</button>
         </form>
 
         {error && (

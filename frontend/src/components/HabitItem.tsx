@@ -24,12 +24,12 @@ const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Edit habit"
+            placeholder="Editar hábito"
             autoFocus
           />
-          <button type="submit">Save</button>
+          <button type="submit">Salvar</button>
           <button type="button" onClick={() => setIsEditing(false)}>
-            Cancel
+            Cancelar
           </button>
         </form>
       </li>
@@ -44,8 +44,8 @@ const HabitItem = ({ habit, onUpdate, onDelete }: HabitItemProps) => {
   return (
     <li className="habit-item">
       <span>{habit.name}</span>
-      <button onClick={startEditing}>Edit</button>
-      <button onClick={() => onDelete(habit.id)}>Delete</button>
+      <button onClick={startEditing}>Editar</button>
+      <button onClick={() => onDelete(habit.id)}>Deletar</button>
     </li>
   );
 };
