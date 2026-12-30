@@ -127,19 +127,17 @@ button {
 }
 
 .error-message {
-  display: flex;
   background-color: #fdecea;
   color: #b42318;
   font-weight: 600;
   padding: 12px 16px;
   border-radius: 12px;
   margin-bottom: 16px;
-  justify-content: center;
+  text-align: center;
 }
 
 .empty-message {
-  display: flex;
-  justify-content: center;
+  text-align: center;
   color: #52667a;
   margin-block: 24px;
 }
@@ -148,4 +146,13 @@ input:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+  main {
+    padding-top: 32px;
+  }
 }
