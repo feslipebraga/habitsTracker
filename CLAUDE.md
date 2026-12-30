@@ -12,6 +12,7 @@ O objetivo é aprender: quem escreve o código é o Felipe.
 - Ao revisar, rode o código e os testes antes de responder e explique o motivo de cada ajuste.
 - Avance uma etapa do roadmap por vez.
 - Converse em português.
+- Ao final de cada sessão, sugira de 1 a 3 melhorias concretas, no código ou no aprendizado, com o motivo e por onde começar. Baseie-se no que foi feito na sessão e não as implemente sem ele pedir.
 
 ## Comandos
 
