@@ -2,7 +2,7 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { Habit } from "./types";
 import HabitList from "./components/HabitList";
 
-const CONNECTION_ERROR = "Could not connect to the server";
+const CONNECTION_ERROR = "Não foi possível conectar-se ao servidor";
 
 export default function App() {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -17,7 +17,7 @@ export default function App() {
         const data = await res.json();
 
         if (!res.ok) {
-          setError("Could not load the habits");
+          setError("Não foi possível carregar os hábitos");
           return;
         }
 
@@ -44,7 +44,11 @@ export default function App() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error);
+        setError(
+          res.status === 400 
+            ? "Digite um nome para o hábito"
+            : "Não foi possível salvar o hábito"
+        );
         return;
       }
 
@@ -63,7 +67,7 @@ export default function App() {
       });
 
       if (!res.ok) {
-        setError("Could not delete the habit");
+        setError("Não foi possível deletar o hábito");
         return;
       }
 
