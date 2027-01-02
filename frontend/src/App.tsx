@@ -94,7 +94,6 @@ export default function App() {
             ? "Digite um nome válido"
             : "Não foi possível editar",
         );
-        setName(name)
         return;
       }
 
