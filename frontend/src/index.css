@@ -155,4 +155,10 @@ button:focus-visible {
   main {
     padding-top: 32px;
   }
+  .edit-form {
+    flex-wrap: wrap;
+  }
+  .edit-form input {
+    flex-basis: 100%;
+  }
 }
